@@ -11,6 +11,7 @@ The goal of this research will be to determine how we can use a more generic bas
 - message handling
 - composite messages
 - restRequests
+- watcher (include ping/pong and heartbeat messages, allow better tune-ability)
 
 Some features:
 - emit raw message (possibly as third parameter) -> this will be useful for debugging
@@ -30,7 +31,7 @@ Kucoin
 
 
 ## General Thoughts
-
+- convert this thing to typescript to make the refactor easier
 - subscribe pushes subscriptions into central event subscriber for the client
 - asynchronously acquire a connection which can be customized to meet the needs of the exchange
    - limits on subscriptions per socket
@@ -41,6 +42,11 @@ Kucoin
    - throttling
    - batching
    - grouping
+- event hooks??
+   - before_msg
+   - after_msg
+- event handling is similar to a router
+   - 
 
 
 
