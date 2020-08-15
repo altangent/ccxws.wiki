@@ -19,12 +19,14 @@ Some features:
 
 
 Poloniex 
- - performs REST request on client initialization for market identifiers.
- - treats some markets like rooms, subscribing to ticker, trades, and orderbook in a single call to the market feed
+- performs REST request on client initialization for market identifiers.
+- treats some markets like rooms, subscribing to ticker, trades, and orderbook in a single call to the market feed
 
-JEX -> would benefit from event based pattern matching for subscribe as well as handling messages. It requires subscribing to `spotTrade`, `optionTrade`, or `contractTrade`. These emit similarly named events
+JEX 
+- would benefit from event based pattern matching for subscribe as well as handling messages. It requires subscribing to `spotTrade`, `optionTrade`, or `contractTrade`. These emit similarly named events
 
-Kucoin -> limit of 100 subscriptions per socket.
+Kucoin 
+- limit of 100 subscriptions per socket.
 
 
 
