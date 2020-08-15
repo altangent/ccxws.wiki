@@ -43,10 +43,8 @@ Kucoin
    - batching
    - grouping
 - event hooks??
-   - before_msg
-   - after_msg
 - event handling is similar to a router
-   - 
+
 
 
 
