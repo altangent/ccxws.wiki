@@ -29,4 +29,19 @@ Kucoin
 - limit of 100 subscriptions per socket.
 
 
+## General Thoughts
+
+- subscribe pushes subscriptions into central event subscriber for the client
+- asynchronously acquire a connection which can be customized to meet the needs of the exchange
+   - limits on subscriptions per socket
+   - connection throttling
+   - authentication (based on feed type)
+- once a connection is provided for the subscription it can be placed into a "send" queue for the socket
+- the send queue can customize behavior based on how the exchange works
+   - throttling
+   - batching
+   - grouping
+
+
+
 
