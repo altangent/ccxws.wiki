@@ -35,6 +35,53 @@ Bittrex
 - batched tickers, subscribe to all markets
 - supports heartbeat
 
+CEX 
+- Single socket per market
+- Instantiates BasicClient
+
+Coinex
+- Single Socket per subscription
+- Instantiates BasicClient 
+
+Gateio
+- uses debounces all subscriptions -> TODO should use the debounce helper though
+- requires sending all subscribed markets to the subscription
+
+Gemini
+- does not use BasicClient
+- room based implementation
+- has different URLs for tickers and other feeds
+- constructs a subscription object (thanks Cam!) for each market that gets subscribed to
+
+HitBTC
+- uses send throttling of 25ms
+
+Huobi
+- has ping
+- otherwise super straight forward client
+
+Kraken
+- requires loading a symbol map at start
+- uses send debouncing and batched to all active symbols -> TODO refactor to use flow control helpers
+
+Liquid
+- ping
+- loads symbol maps at client start
+
+OKEx
+- uses ping
+- uses sempahore to throttle
+
+Poloniex
+- loads symbol maps at start
+- uses room subscriptions for symbols
+
+Upbit
+- uses debounced and batched sends
+
+ZB
+- 
+
 #### Ping/Pong
 - Coinex, Gateio, Kucoin, Liquid, OKEx
   - Coinex sends a ping every 30s
@@ -47,6 +94,13 @@ Bittrex
   - Bibox replies with a pong with identifier
   - CEX replies with an empty pong
   - Huobi replies with a pong with identifier
+
+
+
+#### Authentication
+  - CEX requires an API key for market data
+     - Overrides `_onConnected` and calls `_onAuthorized` which triggers the `authorized` event
+     - Then calls `super._onConnected()` once authorized
 
 #### Heartbeat
   - Bittrex
@@ -80,5 +134,8 @@ Bittrex
 - subscription package should have unique identifier (for look up of failures)
   - subscription should be a state machine
 
+- _sendSub* method
+  - receive market only (no longer just receive remote_id)
+  - receive list of all markets in the sub type > this allows for easy batched sends
 
 
