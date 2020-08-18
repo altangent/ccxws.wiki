@@ -77,7 +77,8 @@ Bittrex
 - event hooks??
 - event handling is similar to a router
 
-
+- subscription package should have unique identifier (for look up of failures)
+  - subscription should be a state machine
 
 
 
