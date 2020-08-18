@@ -27,7 +27,13 @@ JEX
 - would benefit from event based pattern matching for subscribe as well as handling messages. It requires subscribing to `spotTrade`, `optionTrade`, or `contractTrade`. These emit similarly named events
 
 Kucoin 
-- limit of 100 subscriptions per socket.
+- limit of 100 subscriptions per socket
+- asynchronous connection, REST provides a socket token
+
+Bittrex 
+- uses SignalR, requires an asynchronous connection
+- batched tickers, subscribe to all markets
+- supports heartbeat
 
 
 ## General Thoughts
