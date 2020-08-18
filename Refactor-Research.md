@@ -39,6 +39,9 @@ CEX
 - Single socket per market
 - Instantiates BasicClient
 
+Coinbase
+- heartbeat is per market
+
 Coinex
 - Single Socket per subscription
 - Instantiates BasicClient 
