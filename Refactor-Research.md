@@ -35,6 +35,28 @@ Bittrex
 - batched tickers, subscribe to all markets
 - supports heartbeat
 
+#### Ping/Pong
+- Coinex, Gateio, Kucoin, Liquid, OKEx
+  - Coinex sends a ping every 30s
+  - Gateio sends a pint every 30s
+  - Kucoin sends a ping every 50s
+  - Liquid sends a ping every 60s
+  - OKEx sends a ping every 15s
+  - uses `_beforeConnect` to attached event handlers for `connected`, `disconnected` and `closed` event handlers for startPing and stopPing
+- Bibox, CEX, 
+  - Bibox replies with a pong with identifier
+  - CEX replies with an empty pong
+  - Huobi replies with a pong with identifier
+
+#### Heartbeat
+  - Bittrex
+    - subscribe to heartbeat
+    - sends heartbeat every 5s, resets watcher
+  - LedgerX
+    - no subscribe required
+    - sends heartbeat every 5s, resets watcher
+  
+
 
 ## General Thoughts
 - convert this thing to typescript to make the refactor easier
