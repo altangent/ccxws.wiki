@@ -55,7 +55,11 @@ Bittrex
   - LedgerX
     - no subscribe required
     - sends heartbeat every 5s, resets watcher
-  
+
+#### Subscription Confirmation
+  - Bittrex
+    - subscription request has unique identifier
+    - subscription response has unique identifier, success boolean, error code for failures
 
 
 ## General Thoughts
