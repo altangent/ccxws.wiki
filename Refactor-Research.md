@@ -120,7 +120,6 @@ Huobi Futures
     - subscription request has unique identifier
     - subscription response has unique identifier, success boolean, error code for failures
 
-
 ## General Thoughts
 - convert this thing to typescript to make the refactor easier
 - subscribe pushes subscriptions into central event subscriber for the client
@@ -143,4 +142,6 @@ Huobi Futures
   - receive market only (no longer just receive remote_id)
   - receive list of all markets in the sub type > this allows for easy batched sends
 
-
+_ _toRemoveId, _fromRemoteId methods
+  - facilitates any mapping that needs to be done between the received subscribing method and the received version.  
+  - this can be used in the huobi futures or poloniex exchanges
