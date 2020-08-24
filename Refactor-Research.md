@@ -82,8 +82,10 @@ Poloniex
 Upbit
 - uses debounced and batched sends
 
-ZB
-- 
+Huobi Futures
+- Uses simplified symbols for subscription adn requires a mapping from the contract_code to the simplified code. For example, the contract `BTC201225` is actually `BTC_NQ` as a socket subscription. 
+- Upon reconnection, the maps need to be reloaded and changed...
+
 
 #### Ping/Pong
 - Coinex, Gateio, Kucoin, Liquid, OKEx
