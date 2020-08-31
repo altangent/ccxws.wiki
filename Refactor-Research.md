@@ -29,6 +29,7 @@ JEX
 Kucoin 
 - limit of 100 subscriptions per socket
 - asynchronous connection, REST provides a socket token
+- initiate L3 REST snapshot AFTER successful l3 update subscription to prevent race-condition, see #207
 
 Bittrex 
 - uses SignalR, requires an asynchronous connection
@@ -145,3 +146,9 @@ Huobi Futures
 _ _toRemoveId, _fromRemoteId methods
   - facilitates any mapping that needs to be done between the received subscribing method and the received version.  
   - this can be used in the huobi futures or poloniex exchanges
+
+- post subscription hooks
+  - kucoin, binance order books
+    - need to fire off REST request AFTER the update stream has started, we end up with a race condition in #207 if we attempt to do this in a time based manner
+    
+    
