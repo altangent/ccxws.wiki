@@ -74,7 +74,9 @@ Liquid
 
 OKEx
 - uses ping
-- uses sempahore to throttle
+- throttling
+- limit of 1 socket per second
+- limit of 240 subscriptions per hour (this is a soft limit, looks like you can subscribe to ~400 without it failing)
 
 Poloniex
 - loads symbol maps at start
