@@ -26,11 +26,6 @@ Poloniex
 JEX 
 - would benefit from event based pattern matching for subscribe as well as handling messages. It requires subscribing to `spotTrade`, `optionTrade`, or `contractTrade`. These emit similarly named events
 
-Kucoin 
-- limit of 100 subscriptions per socket
-- asynchronous connection, REST provides a socket token
-- initiate L3 REST snapshot AFTER successful l3 update subscription to prevent race-condition, see #207
-
 Bittrex 
 - uses SignalR, requires an asynchronous connection
 - batched tickers, subscribe to all markets
@@ -67,6 +62,12 @@ Huobi
 Kraken
 - requires loading a symbol map at start
 - uses send debouncing and batched to all active symbols -> TODO refactor to use flow control helpers
+
+Kucoin 
+- limit of 100 subscriptions per socket
+- asynchronous connection, REST provides a socket token
+- socket is "ready" after welcome message has been received
+- initiate L3 REST snapshot AFTER successful l3 update subscription to prevent race-condition, see #207
 
 Liquid
 - ping
